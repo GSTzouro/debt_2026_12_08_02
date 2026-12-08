@@ -5,6 +5,7 @@ import smtplib
 from email.mime.text import MIMEText
 import random
 import string
+from datetime import datetime, timedelta
 import time
 
 class Database:
@@ -90,7 +91,7 @@ class Database:
         return self.cursor.fetchone()
 
     def set_reset_token(self, email, token):
-        expiry = DatePicker.datetime.now() + DatePicker.timedelta(hours=1)
+        expiry = datetime.now() + timedelta(hours=1)
         self.cursor.execute('''
             UPDATE users 
             SET reset_token=?, token_expiry=?
@@ -433,7 +434,7 @@ class ResetPasswordPage:
                 Container(
                     content=Column(
                         [
-                            Text("رابط غير صالح", size=24, weight=FontWeight.BOLD, color=colors.RED),
+                            Text("رابط غير صالح", size=24, weight=FontWeight.BOLD, color=Colors.RED),
                             Text("رابط إعادة التعيين غير صالح أو منتهي الصلاحية", size=16),
                             TextButton(
                                 "العودة لتسجيل الدخول",
@@ -829,5 +830,5 @@ def main(page: Page):
 
     page.on_route_change = route_change
     page.go("/login")
-import flet as ft
-ft.app(target=main
+from flet import app
+app(target=main)
