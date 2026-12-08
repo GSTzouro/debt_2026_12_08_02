@@ -831,4 +831,4 @@ def main(page: Page):
     page.on_route_change = route_change
     page.go("/login")
 from flet import app
-app(target=main)
+app(main)
