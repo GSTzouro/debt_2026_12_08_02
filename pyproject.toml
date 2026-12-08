@@ -1,0 +1,8 @@
+[project]
+name = "debt2026_12_08_02"
+version = "1.0.1"
+description = "My Flet App"
+requires-python = ">=3.12"
+dependencies = [
+    "flet",
+]
