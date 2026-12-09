@@ -178,7 +178,7 @@ class LoginPage:
                         TextButton("نسيت كلمة المرور؟", on_click=lambda e: page.navigate("/forgot-password"),
                                    style=ButtonStyle(color=self.error_color)),
                         self.error_text,
-                        Text('Develeper: Boudadi.Mekki.GST99', size=20)
+                        Text('Develeper: Boudadi.Mekki.GST99', size=15)
                     ], spacing=20, horizontal_alignment=CrossAxisAlignment.CENTER),
                     padding=20, alignment=Alignment.CENTER
                 )
